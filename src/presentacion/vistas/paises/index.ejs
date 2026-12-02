@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= titulo %></title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <main class="contenedor">
+    <header class="encabezado">
+      <div>
+        <p class="sobrelinea">Paises_7A</p>
+        <h1>Países</h1>
+        <p class="subtitulo">Administra el catálogo de países.</p>
+      </div>
+      <a class="boton boton-principal" href="/paises/nuevo">Agregar país</a>
+    </header>
+
+    <% if (mensaje === 'creado') { %>
+      <p class="alerta">El país se creó correctamente.</p>
+    <% } else if (mensaje === 'actualizado') { %>
+      <p class="alerta">El país se actualizó correctamente.</p>
+    <% } else if (mensaje === 'eliminado') { %>
+      <p class="alerta">El país se eliminó correctamente.</p>
+    <% } %>
+
+    <section class="panel">
+      <% if (paises.length === 0) { %>
+        <p class="vacio">Todavía no hay países. Usa “Agregar país” para crear el primero.</p>
+      <% } else { %>
+        <div class="tabla-contenedor">
+          <table>
+            <thead>
+              <tr><th>ID</th><th>Descripción</th><th class="columna-acciones">Acciones</th></tr>
+            </thead>
+            <tbody>
+              <% paises.forEach((pais) => { %>
+                <tr>
+                  <td class="id"><%= pais.pais_id %></td>
+                  <td><%= pais.pais_descripcion %></td>
+                  <td class="acciones">
+                    <a class="boton boton-secundario" href="/paises/<%= pais.pais_id %>/editar">Editar</a>
+                    <form method="post" action="/paises/<%= pais.pais_id %>/eliminar"
+                          onsubmit="return confirm('¿Eliminar este país?');">
+                      <button class="boton boton-peligro" type="submit">Eliminar</button>
+                    </form>
+                  </td>
+                </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </section>
+  </main>
+</body>
+</html>

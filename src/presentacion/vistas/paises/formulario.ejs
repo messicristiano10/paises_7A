@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= titulo %></title>
+  <link rel="stylesheet" href="/css/estilos.css">
+</head>
+<body>
+  <main class="contenedor contenedor-formulario">
+    <a class="volver" href="/paises">← Volver a países</a>
+    <section class="panel formulario-panel">
+      <p class="sobrelinea">Paises_7A</p>
+      <h1><%= encabezado %></h1>
+      <p class="subtitulo">La descripción es obligatoria y admite hasta 255 caracteres.</p>
+      <form method="post" action="<%= accion %>">
+        <label for="pais_descripcion">Descripción del país</label>
+        <input
+          id="pais_descripcion"
+          name="pais_descripcion"
+          type="text"
+          maxlength="255"
+          required
+          autofocus
+          value="<%= pais.pais_descripcion %>"
+          placeholder="Ejemplo: Argentina">
+        <div class="acciones-formulario">
+          <a class="boton boton-secundario" href="/paises">Cancelar</a>
+          <button class="boton boton-principal" type="submit">Guardar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

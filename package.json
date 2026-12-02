@@ -1,0 +1,19 @@
+{
+  "name": "paises-7a",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Aplicacion web CRUD de paises en tres capas",
+  "main": "src/presentacion/server.js",
+  "scripts": {
+    "start": "node src/presentacion/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "mysql2": "^3.14.1"
+  }
+}
